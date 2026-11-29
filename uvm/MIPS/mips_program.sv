@@ -47,9 +47,8 @@ package mips_program_pkg;
                 pc = pc + 4;
             end
 
-            // Print $1, clear console_valid, and halt
+            // Print $1 and halt
             prog_mem.imem[pc]     = {6'b101011, 5'd5, 5'd1, 16'd0};
-            prog_mem.imem[pc + 4] = {6'b101011, 5'd0, 5'd0, 16'd20};
             prog_mem.imem[pc + 8] = {6'b101011, 5'd6, 5'd0, 16'd0};
             prog_mem.imem[pc + 12] = {6'b000010, 26'((pc + 12) >> 2)};
         end else if (fwd_test) begin
@@ -73,7 +72,6 @@ package mips_program_pkg;
             prog_mem.imem[24]  = {6'b000000, 5'd10, 5'd3, 5'd11, 5'd0, 6'b100000}; // add $11, $10, $3 = 20 (fwd_a=01)
             prog_mem.imem[28]  = {6'b000000, 5'd1, 5'd11, 5'd12, 5'd0, 6'b100010}; // sub $12, $1, $11 = -10 (fwd_b=01)
             prog_mem.imem[32]  = {6'b101011, 5'd5, 5'd12, 16'd0};                 // sw  $12, 0($5)   (fwd_b=01 b_fwd)
-            prog_mem.imem[36]  = {6'b101011, 5'd0, 5'd0, 16'd20};                 // sw  $0, 20($0)   (clear console_valid)
 
             // 2'b10 MEM/WB forwarding (rs, rt, and sw b_fwd)
             prog_mem.imem[40]  = {6'b000000, 5'd1, 5'd3, 5'd13, 5'd0, 6'b100000}; // add $13, $1, $3   = 17
@@ -82,7 +80,6 @@ package mips_program_pkg;
             prog_mem.imem[52]  = {6'b000000, 5'd2, 5'd14, 5'd16, 5'd0, 6'b100000}; // add $16, $2, $14 = 6 (fwd_b=10)
             prog_mem.imem[56]  = {6'b000000, 5'd1, 5'd2, 5'd17, 5'd0, 6'b100101}; // or  $17, $1, $2   = 11
             prog_mem.imem[60]  = {6'b101011, 5'd5, 5'd16, 16'd0};                 // sw  $16, 0($5)   (fwd_b=10 b_fwd)
-            prog_mem.imem[64]  = {6'b101011, 5'd0, 5'd0, 16'd20};                 // sw  $0, 20($0)   (clear console_valid)
 
             // 2'b11 WB forwarding (rs, rt, and sw b_fwd)
             prog_mem.imem[68]  = {6'b000000, 5'd1, 5'd2, 5'd18, 5'd0, 6'b100000}; // add $18, $1, $2   = 13
@@ -91,7 +88,6 @@ package mips_program_pkg;
             prog_mem.imem[80]  = {6'b000000, 5'd18, 5'd1, 5'd21, 5'd0, 6'b100000}; // add $21, $18, $1 = 23 (fwd_a=11)
             prog_mem.imem[84]  = {6'b000000, 5'd1, 5'd19, 5'd22, 5'd0, 6'b100010}; // sub $22, $1, $19 = 0 (fwd_b=11)
             prog_mem.imem[88]  = {6'b101011, 5'd5, 5'd20, 16'd0};                 // sw  $20, 0($5)   (fwd_b=11 b_fwd)
-            prog_mem.imem[92]  = {6'b101011, 5'd0, 5'd0, 16'd20};                 // sw  $0, 20($0)   (clear console_valid)
 
             // Load-use hazards on rs and rt
             prog_mem.imem[96]  = {6'b100011, 5'd0, 5'd23, 16'd10};                // lw  $23, 10($0)  = 42
@@ -99,12 +95,10 @@ package mips_program_pkg;
             prog_mem.imem[104] = {6'b100011, 5'd0, 5'd25, 16'd10};                // lw  $25, 10($0)  = 42
             prog_mem.imem[108] = {6'b000000, 5'd24, 5'd25, 5'd26, 5'd0, 6'b100010}; // sub $26, $24, $25 = 10 (stall rt)
             prog_mem.imem[112] = {6'b101011, 5'd5, 5'd26, 16'd0};                 // sw  $26, 0($5)   = 10
-            prog_mem.imem[116] = {6'b101011, 5'd0, 5'd0, 16'd20};                 // sw  $0, 20($0)   (clear console_valid)
 
             // lw followed immediately by sw of the same register
             prog_mem.imem[120] = {6'b100011, 5'd0, 5'd27, 16'd10};                // lw  $27, 10($0)  = 42
             prog_mem.imem[124] = {6'b101011, 5'd5, 5'd27, 16'd0};                 // sw  $27, 0($5)   = 42 (lw->sw hazard)
-            prog_mem.imem[128] = {6'b101011, 5'd0, 5'd0, 16'd20};                 // sw  $0, 20($0)   (clear console_valid)
 
             // beq right after ALU result (not taken, then taken)
             prog_mem.imem[132] = {6'b000000, 5'd1, 5'd2, 5'd28, 5'd0, 6'b100000}; // add $28, $1, $2  = 13
@@ -144,7 +138,7 @@ package mips_program_pkg;
             prog_mem.imem[36] = {6'b000000, 5'd2, 5'd0, 5'd1, 5'd0, 6'b100101}; // or  $1, $2, $0 -> a = b
             prog_mem.imem[40] = {6'b000000, 5'd7, 5'd7, 5'd2, 5'd0, 6'b100100}; // and $2, $7, $7 -> b = next
             prog_mem.imem[44] = {6'b000000, 5'd3, 5'd4, 5'd3, 5'd0, 6'b100010}; // sub $3, $3, $4 -> count--
-            prog_mem.imem[48] = {6'b101011, 5'd0, 5'd2, 16'd10};             // sw  $2, 10($0)  -> store b, clear console_valid
+            prog_mem.imem[48] = {6'b101011, 5'd0, 5'd2, 16'd10};             // sw  $2, 10($0)  -> store b
             prog_mem.imem[52] = {6'b000010, 26'd6};                          // j   6           -> LOOP (PC=24)
             // DONE (PC = 56):
             prog_mem.imem[56] = {6'b100011, 5'd0, 5'd8, 16'd10};             // lw  $8, 10($0)  -> load last b

@@ -18,8 +18,15 @@ The CPU implements the classic 5-stage MIPS pipeline:
 - Full data forwarding (EX→EX, MEM→EX, WB→ID) via `forward_control.v`
 - Hazard detection and pipeline stalling for load-use hazards (`hazard_detection.v`)
 - Branch support (`beq`) with forwarded operand comparison
-- GPIO / console output register visible from the testbench
+- Memory-mapped console output (`0x3FF`) and halt (`0x3FE`) visible from the testbench
 - Pipeline registers: `IF/ID`, `ID/EX`, `EX/MEM`, `MEM/WB`
+
+## Block Diagram & Synthesis
+
+The top-level RTL (`cpu_top`) was analyzed and elaborated in **Quartus Prime Lite 25.1std** (Cyclone V `5CGXFC7C7F23C8`) with **0 errors**.
+
+- **RTL Viewer Block Diagram:** [docs/mips_rtl_diagram.pdf](docs/mips_rtl_diagram.pdf)
+- **Quartus Project:** [quartus/mips_cpu.qpf](quartus/mips_cpu.qpf) (or regenerate via `quartus_sh -t quartus/create_proj.tcl`)
 
 ## Repository Structure
 
@@ -40,7 +47,15 @@ The CPU implements the classic 5-stage MIPS pipeline:
 │   ├── id_ex.v            # ID/EX pipeline register
 │   ├── ex_mem.v           # EX/MEM pipeline register
 │   ├── mem_wb.v           # MEM/WB pipeline register
-│   └── gpio.v             # GPIO / console peripheral
+│   └── ...
+│
+├── docs/            # Architecture & RTL diagrams
+│   └── mips_rtl_diagram.pdf  # Quartus Prime RTL Viewer block diagram
+│
+├── quartus/         # Quartus Prime Lite project files
+│   ├── mips_cpu.qpf
+│   ├── mips_cpu.qsf
+│   └── create_proj.tcl
 │
 └── uvm/             # UVM Verification Testbench (SystemVerilog)
     ├── wrappers/          # DUT wrapper modules (bind interfaces to RTL)

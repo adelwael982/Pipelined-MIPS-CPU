@@ -13,6 +13,21 @@ vsim.wlf
 modelsim.ini
 run.do
 
+# Quartus Prime build artifacts
+quartus/db/
+quartus/incremental_db/
+quartus/output_files/
+quartus/greybox_tmp/
+quartus/*.qws
+quartus/*.bak
+quartus/*.rpt
+quartus/*.summary
+quartus/*.smsg
+quartus/*.pin
+quartus/*.jdi
+quartus/*.sof
+quartus/*.pof
+
 # Logs and archives
 *.log
 *.zip

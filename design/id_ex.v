@@ -14,8 +14,15 @@ module ID_EX_reg(
 wire flush;
 assign flush=branch_taken||stall;
     always @(posedge clk or negedge rst_n) begin
-        if (!rst_n || flush) begin
-            // force a bubble: data doesn't matter, but ALL control signals must be 0
+        if (!rst_n) begin
+            // asynchronous reset: clear all control and data outputs
+            reg_write_out <= 0; mem_read_out <= 0; mem_write_out <= 0;
+            mem_to_out <= 0; alu_src_out <= 0; alu_op_out <= 0;
+            branch_out <= 0; jump_out <= 0;
+            a_out <= 0; b_out <= 0; sign_ex_out <= 0; aluout1_out <= 0; pc_out <= 0;
+            rd_out <= 0; rs_out <= 0; rt_out <= 0; func <= 0;
+        end else if (flush) begin
+            // synchronous bubble injection on stall or taken branch
             reg_write_out <= 0; mem_read_out <= 0; mem_write_out <= 0;
             mem_to_out <= 0; alu_src_out <= 0; alu_op_out <= 0;
             branch_out <= 0; jump_out <= 0;
