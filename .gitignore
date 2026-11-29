@@ -1,0 +1,18 @@
+# QuestaSim / ModelSim simulation artifacts
+work/
+transcript
+vsim.wlf
+*.ucdb
+*.wlf
+*.qdb
+*.qpg
+*.qtl
+*.tfdb
+*.mpf
+*.cr.mti
+modelsim.ini
+run.do
+
+# Logs and archives
+*.log
+*.zip
