@@ -117,4 +117,4 @@ vsim -coverage mips_top -do "run -all; quit"
 
 ## Author
 
-Adel Wael — Computer Engineering, Cairo University
+Adel Wael — Computer Engineering, Capital University
